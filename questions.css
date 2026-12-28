@@ -1,0 +1,14 @@
+/* The questions page: a list of questions, each opening to a short answer, with the reason behind a second one. */
+section.faq { padding: 2.25rem 0; }
+.faq .wrap > details { max-width: 48rem; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); scroll-margin-top: 1rem; }
+.faq summary { cursor: pointer; }
+.faq .wrap > details > summary { list-style: none; position: relative; padding: .85rem 2.2rem .85rem 0; font-weight: 600; font-size: 1.08rem; }
+.faq .wrap > details > summary::-webkit-details-marker { display: none; }
+.faq .wrap > details > summary::after { content: "+"; position: absolute; right: .4rem; top: .5rem; font-size: 1.5rem; font-weight: 400; color: var(--lh-link); }
+.faq .wrap > details[open] > summary::after { content: "–"; }
+.faq summary:hover { color: var(--lh-link); }
+.faq details p { margin: 0 0 .8rem; }
+.why { margin: 0 0 1rem; }
+.why > summary { color: var(--lh-link); font-size: .95rem; font-weight: 600; padding: .15rem 0; }
+.why p { margin: .4rem 0 0; color: var(--lh-text-secondary); }
+.ask { padding: 1.5rem 0 2rem; }

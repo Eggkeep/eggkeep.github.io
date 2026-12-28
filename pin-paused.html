@@ -2,111 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Linux Hello: why your PIN is paused</title>
-  <meta name="description" content="Too many wrong PINs on a computer pause every PIN for a while. What to do, what not to do, and why it is not quite the same as on Windows.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#248de0">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Linux Hello: why your PIN is paused">
-  <meta property="og:description" content="What to do when your computer has counted too many wrong PINs, and why it happens.">
-  <meta property="og:url" content="https://linuxhello.github.io/pin-paused.html">
-  <meta property="og:image" content="https://linuxhello.github.io/assets/linuxhello-social-preview-1280x640.png">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="assets/linuxhello-tile.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/linuxhello-tile-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/linuxhello-tile-180.png">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="security-review.css">
+  <meta http-equiv="refresh" content="0; url=questions.html#pin-paused">
+  <link rel="canonical" href="https://linuxhello.github.io/questions.html">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="band">
-    <div class="wrap bar">
-      <a class="brand" href="./"><img src="assets/linuxhello-horizontal-white.svg" alt="Linux Hello" width="180" height="46"></a>
-      <nav aria-label="Main">
-        <a href="./">Home</a>
-        <a href="#now">What to do</a>
-        <a href="#why">Why it happens</a>
-        <a href="#windows">Compared with Windows</a>
-        <a href="#plans">What will change</a>
-        <a href="https://github.com/LinuxHello">GitHub</a>
-      </nav>
-    </div>
-
-    <div class="wrap hero small">
-      <h1>Why your PIN is paused</h1>
-      <p class="lede">Too many wrong PINs were typed on this computer. Your PIN is still right, and your passkeys are still there. It needs some time.</p>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="wrap" aria-labelledby="now">
-      <h2 id="now">What to do now</h2>
-      <div class="prose">
-        <ul>
-          <li><strong>Sign in another way.</strong> Your fingerprint and your face still open the screen if you have set them up. Your account password always does.</li>
-          <li><strong>Leave the computer on and wait.</strong> On many computers your PIN works again within two hours, on some within minutes. Time while the computer is switched off may not count.</li>
-          <li><strong>Type your PIN with care afterwards.</strong> For a while, one more wrong PIN can pause it again.</li>
-        </ul>
-        <h3>What not to do</h3>
-        <ul>
-          <li><strong>Do not clear the security chip</strong> (the TPM) in the computer's BIOS or firmware settings. That deletes the passkeys that live in the chip, and nobody can bring them back. If your disk encryption uses the chip, you may also need its recovery key to start the computer.</li>
-          <li><strong>Do not guess the chip's own password</strong> if a program asks for it. It is not your PIN and not your account password, and a wrong guess usually blocks that way for a day.</li>
-          <li><strong>Do not hold the power button to restart.</strong> Shut down normally. The chip can count a sudden power-off as one more wrong try.</li>
-        </ul>
-        <h3>You did not type those wrong PINs?</h3>
-        <p>Then somebody else may have tried at your computer. They did not get in with those PINs. Think about who can reach your computer, and change your PIN when it works again if somebody may have watched you type it.</p>
-      </div>
-    </section>
-
-    <section class="alt" aria-labelledby="why">
-      <div class="wrap">
-        <h2 id="why">Why it happens</h2>
-        <div class="prose">
-          <p>Your PIN is checked by a security chip in your computer, the <strong>TPM</strong> (Trusted Platform Module). Your passkeys, the keys that sign you in to websites, are protected by the same chip. A short PIN is safe there because the chip refuses to be asked again and again: it counts wrong tries, and at its limit it locks itself. Without that, a thief could try every PIN.</p>
-          <p>The chip keeps <strong>one count for the whole computer</strong>. It does not know who typed, and typing the right PIN does not set the count back. Only time does. On a computer we tested, the chip allows 32 wrong tries, forgets one every two hours, and stays locked for a whole day if the limit is reached.</p>
-          <p>Linux Hello does not let it come to that. When only one try is left, it stops asking the chip. That is the pause you see: it keeps your computer out of the lock that lasts a day. Another program that uses the chip can still use up the last try.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" aria-labelledby="windows">
-      <h2 id="windows">Why it is not the same as on Windows</h2>
-      <div class="prose">
-        <p>Windows uses the same kind of chip with the same limit of 32 wrong tries. The difference is who looks after the chip.</p>
-        <p><strong>On Windows, one system manages it.</strong> Windows sets the chip up at the first start and uses it for its PIN and for its disk encryption alike. It makes the chip forget one wrong try every 10 minutes, so a pause is short. Microsoft describes this in <a href="https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#anti-hammering">TPM fundamentals</a>.</p>
-        <p><strong>On Linux, nobody does.</strong> Disk encryption, the installer of your system and Linux Hello each use the chip on their own. The waiting time is whatever the maker of the computer, or a system that was installed before, has left there. Changing it needs the chip's own password, and that may have been set by something else. Linux Hello could take the chip over, but the same password can erase the whole chip, so we do not want to keep it on your disk.</p>
-        <p>This can get better when Linux gets one common way to manage the chip. Until then Linux Hello works with what your computer has.</p>
-      </div>
-    </section>
-
-    <section class="alt" aria-labelledby="plans">
-      <div class="wrap">
-        <h2 id="plans">What will change</h2>
-        <div class="prose">
-          <p>Linux Hello is a pre-alpha: it is being built and has had no release. This is where this part stands.</p>
-          <ul>
-            <li><span class="st fixed">Works today</span> Linux Hello stops before the chip locks itself.</li>
-            <li><span class="st partly">Planned</span> Every screen says that the PIN is paused, for how long, and what still works.</li>
-            <li><span class="st partly">Planned</span> Linux Hello pauses the PIN itself when half of the tries are used up, and your account password ends that pause at once. Somebody who types wrong PINs as a prank cannot use up the rest.</li>
-            <li><span class="st partly">Planned</span> A warning on your desktop when half of the tries are used up.</li>
-            <li><span class="st maint">Not decided</span> Setting the chip to forget a wrong try after 10 minutes, on computers where its password is free.</li>
-          </ul>
-          <p class="fine">The work is in <a href="https://github.com/LinuxHello/linux-hello/issues/830">linux-hello issue 830</a>, the open question in <a href="https://github.com/LinuxHello/linux-hello/issues/831">issue 831</a>.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot">
-      <img src="assets/linuxhello-tile.svg" alt="" width="40" height="40">
-      <p>Written on 28 December 2026. Linux Hello is free software under the <a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0002-licence-lgpl-3-or-later.md">LGPL-3.0-or-later</a>. <a href="https://github.com/LinuxHello/linuxhello.github.io">Source of this page</a>.</p>
-    </div>
-  </footer>
+  <p>This answer has moved to <a href="questions.html#pin-paused">Questions and answers</a>.</p>
 </body>
 </html>

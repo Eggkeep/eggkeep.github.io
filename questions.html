@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Hello: questions and answers</title>
+  <meta name="description" content="Why does my browser talk about a USB key? Why do two windows open in Chrome? What if I forget my PIN? Short answers about Linux Hello, and the reasons behind it.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#248de0">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Linux Hello: questions and answers">
+  <meta property="og:description" content="Short answers about Linux Hello, and the reasons behind it.">
+  <meta property="og:url" content="https://linuxhello.github.io/questions.html">
+  <meta property="og:image" content="https://linuxhello.github.io/assets/linuxhello-social-preview-1280x640.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/linuxhello-tile.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/linuxhello-tile-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/linuxhello-tile-180.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="security-review.css">
+  <link rel="stylesheet" href="questions.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="band">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/linuxhello-horizontal-white.svg" alt="Linux Hello" width="180" height="46"></a>
+      <nav aria-label="Main">
+        <a href="./">Home</a>
+        <a href="#passkeys">Passkeys and browsers</a>
+        <a href="#pin">The PIN</a>
+        <a href="#signing-in">Signing in</a>
+        <a href="#safety">Safety and privacy</a>
+        <a href="https://github.com/LinuxHello">GitHub</a>
+      </nav>
+    </div>
+
+    <div class="wrap hero small">
+      <h1>Questions and answers</h1>
+      <p class="lede">Tap what you are wondering about.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <aside class="notice" role="note">
+        <strong>Linux Hello is still being built.</strong> Do not rely on it for anything important yet. Answers as of 28 December 2026.
+      </aside>
+    </div>
+
+    <section class="faq" aria-labelledby="passkeys">
+      <div class="wrap">
+        <h2 id="passkeys">Passkeys and browsers</h2>
+        <details id="usb-key">
+          <summary>Why does it say USB key? I have not plugged anything in.</summary>
+          <p>Nothing to plug in. Answer in Linux Hello's window, with your finger or your PIN.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Your browser thinks that a small USB security key is connected. That key is Linux Hello. Linux has no built-in way yet for a program to offer passkeys to a browser, but every browser knows USB keys. So Linux Hello works in the browsers you already have, without changing them. If Linux gets a common way, we can move to it.</p>
+          </details>
+        </details>
+        <details id="chrome-two-windows">
+          <summary>Why do I get two windows in Chrome?</summary>
+          <p>Answer in Linux Hello's window, and leave Chrome's alone. <strong>Do not press Cancel in Chrome's:</strong> that stops both.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Chrome wants to keep the passkey with Google, and Linux Hello wants to keep it on your computer. To let only Linux Hello save new ones, run <code>sudo linuxhello-chrome enable</code> and restart Chrome. What Chrome has already saved stays.</p>
+          </details>
+        </details>
+        <details id="chrome-managed">
+          <summary>Why does Chrome say "managed by your organisation"?</summary>
+          <p>Nobody is watching you. Linux Hello has changed one setting in Chrome, because you or the installer said yes to it.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Chrome says this about every setting that comes from the computer. <code>sudo linuxhello-chrome disable</code> takes it back.</p>
+          </details>
+        </details>
+        <details id="what-is-a-passkey">
+          <summary>What is this passkey that the website wants to make?</summary>
+          <p>A key that signs you in instead of a password. You touch the fingerprint sensor or type your PIN, and you are in.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>There is no password to forget or to steal, and a fake website cannot trick you out of a passkey.</p>
+          </details>
+        </details>
+        <details id="not-offered">
+          <summary>Why does this website not let me use Linux Hello?</summary>
+          <p>Look for "security key" or "another device" on the website. If it has neither, use its other ways to sign in.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Some websites only take a passkey that is built in to the computer. Linux Hello looks like a separate key to them.</p>
+          </details>
+        </details>
+        <details id="no-face">
+          <summary>My face opens the screen. Why does the website want my finger or PIN?</summary>
+          <p>Your face opens the screen only. Websites get your finger or your PIN.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>The camera software cannot tell you from a good picture of you. That should not be enough for your bank.</p>
+          </details>
+        </details>
+        <details id="other-computers">
+          <summary>I have a new computer. Where are my passkeys?</summary>
+          <p>On the old one. <strong>Always keep a second way to sign in,</strong> such as a passkey on your phone.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>The security chip never lets a passkey out, not even to you. That is what keeps thieves away, and it means that they are gone if that computer breaks. Many websites also give you recovery codes: keep them. If you want passkeys that you can copy, set up the file for KeePassXC on the settings page <em>Passkeys</em>.</p>
+          </details>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq alt" aria-labelledby="pin">
+      <div class="wrap">
+        <h2 id="pin">The PIN</h2>
+        <details id="pin-paused">
+          <summary>My PIN is right. Why does it not take it?</summary>
+          <p>Too many wrong PINs were typed on this computer. Use your finger, your face or your account password, leave the computer on, and try the PIN again later. It can take two hours. <strong>Do not clear the security chip:</strong> that deletes your passkeys.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>The security chip counts wrong PINs for the whole computer, and only time brings the count down. At its limit it can lock for a day, so Linux Hello stops one try earlier. Shut down normally until then: a long press of the power button can count as a wrong PIN. Clearing the chip can also lock you out of an encrypted disk, if the encryption uses the chip and you have no recovery key.</p>
+          </details>
+        </details>
+        <details id="pin-locked">
+          <summary>I typed the wrong PIN too often. What now?</summary>
+          <p>Wait three minutes, or open <em>PIN</em> in the settings and press <strong>Unlock the PIN now</strong>. Your finger, your face and your account password still work.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>After five wrong PINs there is a break, and a longer one each time after that, so that nobody can guess on and on.</p>
+          </details>
+        </details>
+        <details id="asks-again">
+          <summary>I just used my finger. Why does it want my PIN now?</summary>
+          <p>Your screen was locked. For now, passkeys take your finger again only after you open the screen with your PIN.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p><span class="st partly">Changing</span> We find this tiresome too. The plan is your PIN once after each start of the computer, and then only your finger or your face.</p>
+          </details>
+        </details>
+        <details id="forgot-pin">
+          <summary>I forgot my PIN. Have I lost everything?</summary>
+          <p>Not your files. Sign in with your account password, and press <strong>I forgot my PIN</strong> in the settings. <strong>Your passkeys are deleted,</strong> so check first that you can get into your websites in another way.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Only your PIN opens the passkeys. If we could open them without it, so could a thief.</p>
+          </details>
+        </details>
+        <details id="why-pin">
+          <summary>Why do I have to make a PIN? I only want to use my finger.</summary>
+          <p>The security chip cannot see a finger. It checks your PIN, and your finger is the shortcut.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>The PIN also helps when your hands are wet or the reader is broken.</p>
+          </details>
+        </details>
+        <details id="short-pin">
+          <summary>Only six digits? Is my long password not safer?</summary>
+          <p>For this computer the PIN is safer. It works nowhere else, and the security chip stops anybody who keeps guessing.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>A stolen password can be tried from anywhere, as often as a thief likes. Your PIN never leaves this computer and is not stored in a file.</p>
+          </details>
+        </details>
+        <details id="somebody-tried">
+          <summary>I did not type those wrong PINs. Who did?</summary>
+          <p>Somebody may have tried at your computer. They did not get in with those PINs. Change your PIN if they may have watched you type it.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p><span class="st partly">Planned</span> Linux Hello will warn you on the desktop, and stop the guessing when half of the tries are used up. Your account password will then end the pause at once, so nobody can keep you out as a prank.</p>
+          </details>
+        </details>
+        <details id="windows">
+          <summary>On Windows this just works. Why is it different here?</summary>
+          <p>Windows looks after the security chip for everything. On Linux nobody has that job yet, so some waits are longer.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Windows makes the chip forget a wrong PIN <a href="https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#anti-hammering">every 10 minutes</a>. On Linux, disk encryption, the installer of your system and Linux Hello each use the chip on their own, and the wait is whatever somebody has set before: two hours on a computer we tested. Changing that needs the chip's own password, which can also erase the chip, so we do not want to keep it on your disk. This can get better when Linux gets one common way to manage the chip.</p>
+          </details>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="signing-in">
+      <div class="wrap">
+        <h2 id="signing-in">Signing in to the computer</h2>
+        <details id="account-password">
+          <summary>Can I still use my normal password?</summary>
+          <p>Yes, always. At the lock screen and for <code>sudo</code>, type the word <code>password</code> first and press Enter. Clear the field, then type your password.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Your PIN goes into the same field, so Linux Hello has to know which of the two you mean. Kubuntu's login screen takes the password right away.</p>
+          </details>
+        </details>
+        <details id="says-password">
+          <summary>It says "Password". Do I type my password or my PIN?</summary>
+          <p>Your PIN.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>The word belongs to KDE's lock screen, and we cannot change it there.</p>
+          </details>
+        </details>
+        <details id="wallet">
+          <summary>I am signed in. Why does KDE Wallet want a password?</summary>
+          <p>It wants your account password. Type it once, and it is open.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>KDE Wallet, which keeps your saved passwords, opens by itself only when you sign in with that password. You used your PIN or your finger.</p>
+          </details>
+        </details>
+        <details id="sudo-face">
+          <summary>Why does <code>sudo</code> not take my face?</summary>
+          <p>Use your finger or your PIN.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p><code>sudo</code> controls the whole computer, and a picture of you might fool the camera. An administrator can allow it at their own risk; the settings page says how.</p>
+          </details>
+        </details>
+      </div>
+    </section>
+
+    <section class="faq alt" aria-labelledby="safety">
+      <div class="wrap">
+        <h2 id="safety">Safety and privacy</h2>
+        <details id="where-kept">
+          <summary>Who gets my fingerprint and my face?</summary>
+          <p>Nobody. They stay on your computer.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Linux's own programs for fingerprints and faces keep them: fprintd, on the disk or inside the reader, and Howdy, on the disk. Linux Hello only hears yes or no, and it has no account and no server.</p>
+          </details>
+        </details>
+        <details id="stolen">
+          <summary>My computer was stolen. Can the thief get into my accounts?</summary>
+          <p>Not with your passkeys alone: they need your finger or your PIN. Remove that computer from your accounts all the same.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>The security chip does not give the passkeys away and stops the guessing. Your files are another matter: only disk encryption protects those.</p>
+          </details>
+        </details>
+        <details id="chip">
+          <summary>It says that I have no security chip. What is that?</summary>
+          <p>A small chip, called TPM, that keeps your keys. Linux Hello needs one. It may only be switched off: look for "TPM" or "Security device" in your computer's firmware settings.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Without the chip your keys would lie in a file, and a file can be copied.</p>
+          </details>
+        </details>
+        <details id="remove">
+          <summary>I do not want this any more. How do I get rid of it?</summary>
+          <p>Run <code>sudo apt remove linuxhello</code>. Your password works as before.</p>
+          <details class="why">
+            <summary>Why?</summary>
+            <p>Your passkeys stay on the disk in case you come back. Check first that you can sign in to your websites without them.</p>
+          </details>
+        </details>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <p class="fine ask">Your question is not here? <a href="https://github.com/LinuxHello/linux-hello/issues">Ask it on GitHub.</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <img src="assets/linuxhello-tile.svg" alt="" width="40" height="40">
+      <p>Written on 28 December 2026. Linux Hello is free software under the <a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0002-licence-lgpl-3-or-later.md">LGPL-3.0-or-later</a>. <a href="https://github.com/LinuxHello/linuxhello.github.io">Source of this page</a>.</p>
+    </div>
+  </footer>
+  <script>
+    // A link to one question opens it.
+    function openLinked() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === "DETAILS") { target.open = true; target.scrollIntoView(); }
+    }
+    addEventListener("hashchange", openLinked);
+    openLinked();
+  </script>
+</body>
+</html>
