@@ -12,3 +12,7 @@
 .alt .button:hover { background: var(--lh-card); }
 .alt .button.primary { background: #1c6fb3; border-color: #1c6fb3; color: var(--lh-white); }
 @media (max-width: 52rem) { .sides { grid-template-columns: 1fr; gap: 2rem; } }
+/* Links that open a new window say so: with a sign, and in words for a screen reader. */
+.new { font-size: .85em; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.repo { position: relative; }
