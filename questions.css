@@ -4,11 +4,11 @@ section.faq { padding: 2.25rem 0; }
 .faq summary { cursor: pointer; }
 .faq .wrap > details > summary { list-style: none; position: relative; padding: .85rem 2.2rem .85rem 0; font-weight: 600; font-size: 1.08rem; }
 .faq .wrap > details > summary::-webkit-details-marker { display: none; }
-.faq .wrap > details > summary::after { content: "+"; position: absolute; right: .4rem; top: .5rem; font-size: 1.5rem; font-weight: 400; color: var(--lh-link); }
+.faq .wrap > details > summary::after { content: "+"; position: absolute; right: .4rem; top: .5rem; font-size: 1.5rem; font-weight: 400; color: var(--ek-link); }
 .faq .wrap > details[open] > summary::after { content: "–"; }
-.faq summary:hover { color: var(--lh-link); }
+.faq summary:hover { color: var(--ek-link); }
 .faq details p { margin: 0 0 .8rem; }
 .why { margin: 0 0 1rem; }
-.why > summary { color: var(--lh-link); font-size: .95rem; font-weight: 600; padding: .15rem 0; }
-.why p { margin: .4rem 0 0; color: var(--lh-text-secondary); }
+.why > summary { color: var(--ek-link); font-size: .95rem; font-weight: 600; padding: .15rem 0; }
+.why p { margin: .4rem 0 0; color: var(--ek-text-secondary); }
 .ask { padding: 1.5rem 0 2rem; }
