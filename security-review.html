@@ -122,12 +122,12 @@
         <p><strong>State.</strong> Fixed in <a href="https://github.com/LinuxHello/linux-hello/pull/912">#912</a>. A lock of the screen ends what waits, and before a finger or a face counts the Agent looks again whether the screen is unlocked. Tried in a virtual machine: with the old version the waiting <code>sudo</code> was approved, with the new one it was not.</p>
       </article>
       <article class="finding medium" id="r36">
-        <h3><span class="fid">R-36</span>A finger can sign for a website that the window does not show <span class="sev medium">Medium</span> <span class="st open">Open</span></h3>
+        <h3><span class="fid">R-36</span>A finger can sign for a website that the window does not show <span class="sev medium">Medium</span> <span class="st fixed">Fixed</span></h3>
         <p><strong>Attacker needs</strong> a program running as the user, while the user signs in to some website with a finger. A website alone cannot do it.</p>
         <p><strong>Where</strong> <code>crates/linuxhello-agent/src/passkey/window.rs:325-331</code> and <code>:636-663</code>, <code>crates/linuxhello-ctap/src/requests.rs:243</code>, <code>plasma/linuxhello-prompt/qml/Main.qml</code></p>
         <p><strong>What happens.</strong> The program cancels the browser's request on the virtual key and at once sends one of its own for another website. If the old request is still giving the reader back, its window stays for the new one, and a window reads its request only when it opens. It still shows the first website while the reader works for the second. A PIN and a choice of account carry the number of their request; a finger does not. It is rated medium because it depends on timing, and because the project already accepts that such a program can draw a look-alike window. Here, however, the real window is wrong and the signature is real, so P-74 does not hold.</p>
         <p><strong>Fix.</strong> Close the old window before a new request is shown, and start the reader only after the window has said which request it shows.</p>
-        <p><strong>State.</strong> Open.</p>
+        <p><strong>State.</strong> Fixed in <a href="https://github.com/LinuxHello/linux-hello/pull/936">#936</a>: a request that takes the place of an older one gets a window of its own, and no finger is taken before the window has read which request it shows.</p>
       </article>
       <h3 class="sub">An old finding that was open again</h3>
       <div class="prose"><p><strong>R-03, medium.</strong> <span class="st fixed">Fixed</span> Any local user could still make the PAM module report "unavailable" for everybody, with a signal longer than 64 KiB: <code>crates/pam-linuxhello/src/client/wire.rs:254</code> refused the length before <code>client/bus.rs</code> had seen who sent it. The account password then took over. If it came while a wrong PIN was being checked, that attempt went on to the password too, against P-32. It was a downgrade and no bypass. Since <a href="https://github.com/LinuxHello/linux-hello/pull/927">#927</a> the module reads such a message to its end, drops it and goes on.</p></div>
@@ -162,7 +162,7 @@
         <h2 id="fixes">Status of the fixes</h2>
         <div class="prose">
           <p>The project turned every finding into an issue and works through them in stacks of pull requests, one commit per issue. The plan and its order are in <a href="https://github.com/LinuxHello/linux-hello/issues/380">issue 380</a>. This table is kept up to date as pull requests are merged; it was last changed on 30 December 2026. A finding is called fixed only when its pull request has been merged into the main branch.</p>
-          <p><strong>Of the 32 findings of 22 November:</strong> 29 fixed, 2 partly fixed, and 1 waiting for a setting that only the maintainer can change. Of the seven findings of 29 December, the three high ones and one low one (R-38) are fixed, and three are open; they stand in the <a href="#update">update</a>.</p>
+          <p><strong>Of the 32 findings of 22 November:</strong> 29 fixed, 2 partly fixed, and 1 waiting for a setting that only the maintainer can change. Of the seven findings of 29 December, the three high ones, the medium one (R-36) and one low one (R-38) are fixed, and two low ones are open; they stand in the <a href="#update">update</a>.</p>
         </div>
         <div class="scroll">
           <table>
