@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Linux Hello: passkeys and secrets for the Linux desktop</title>
-  <meta name="description" content="Linux Hello is a session credential broker for the Linux desktop. Unlock once with face, fingerprint or PIN, and passkeys work in browsers and apps. Pre-alpha.">
+  <title>Linux Hello: sign in to Linux with a PIN, a finger or your face</title>
+  <meta name="description" content="Linux Hello lets you sign in to your Linux desktop with a PIN, a finger or your face, and to websites with passkeys instead of passwords. Free software for KDE Plasma, still being built.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#248de0">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Linux Hello">
-  <meta property="og:description" content="Passkeys and secrets for the Linux desktop, rooted in a PIN and unlocked by biometrics.">
+  <meta property="og:description" content="Sign in to Linux with a PIN, a finger or your face, and to websites without a password.">
   <meta property="og:url" content="https://linuxhello.github.io/">
   <meta property="og:image" content="https://linuxhello.github.io/assets/linuxhello-social-preview-1280x640.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,7 @@
   <link rel="icon" href="assets/linuxhello-tile-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/linuxhello-tile-180.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,176 +29,152 @@
       <a class="brand" href="./"><img src="assets/linuxhello-horizontal-white.svg" alt="Linux Hello" width="180" height="46"></a>
       <nav aria-label="Main">
         <a href="demo.html">See it</a>
-        <a href="#how">How it works</a>
-        <a href="#status">Status</a>
-        <a href="#repositories">Repositories</a>
-        <a href="https://linuxhello.github.io/linux-hello-architecture/">Architecture</a>
-        <a href="https://linuxhello.github.io/linux-hello/">Code Documentation</a>
         <a href="questions.html">Questions</a>
-        <a href="security-review.html">Security review</a>
-        <a href="design-review.html">Design review</a>
+        <a href="#status">Where it stands</a>
+        <a href="#open">Reviews</a>
+        <a href="#developers">For developers</a>
         <a href="https://github.com/LinuxHello">GitHub</a>
       </nav>
     </div>
 
-    <div class="wrap hero">
-      <h1>Passkeys and secrets for the Linux desktop</h1>
-      <p class="lede">Unlock once with your face, fingerprint or PIN. Passkeys then work in browsers, native apps and Electron apps, rooted in a PIN and kept in the TPM or KeePassXC.</p>
-      <p class="actions">
-        <a class="button primary" href="demo.html">See how it works</a>
-        <a class="button" href="https://github.com/LinuxHello/linux-hello">See the code</a>
-        <a class="button" href="https://linuxhello.github.io/linux-hello-architecture/">Read the architecture</a>
-      </p>
+    <div class="wrap hero sides">
+      <div>
+        <h1>Say hello instead of typing your password</h1>
+        <p class="lede">Sign in to Linux with a PIN, a finger or your face. Sign in to websites with the same touch, and without a password.</p>
+        <p class="actions">
+          <a class="button primary" href="demo.html">See a day with it</a>
+          <a class="button" href="#try">Try it</a>
+        </p>
+      </div>
+      <img class="shot" src="assets/demo/setup-finger.webp" width="840" height="780" alt="The setup of Linux Hello: a green fingerprint with a tick, and the words: It works. Linux Hello recognised your finger.">
     </div>
   </header>
 
   <main id="main">
     <div class="wrap">
       <aside class="notice" role="note">
-        <strong>Pre-alpha.</strong> A prototype signs you in and makes passkeys in virtual machines, but there are no releases and no external audit. Please do not rely on Linux Hello to protect anything. <a href="#status">What exists today</a>
+        <strong>Still being built.</strong> Linux Hello works on a real laptop, but there are no releases and nobody independent has audited it. Do not let it protect anything important yet. <a href="#status">Where it stands</a>
       </aside>
     </div>
 
     <section class="wrap" aria-labelledby="what">
-      <h2 id="what">What it does</h2>
-      <div class="cards">
+      <h2 id="what">What you get</h2>
+      <div class="gets">
         <article>
-          <h3>Unlock once</h3>
-          <p>Face, fingerprint or PIN unlocks the session. Passkeys then work everywhere through a virtual security key, without patching any browser.</p>
+          <img src="assets/demo/lock-screen.webp" width="960" height="880" loading="lazy" alt="The lock screen of KDE Plasma, which takes a PIN or a finger.">
+          <h3>One touch to get in</h3>
+          <p>The login screen, the lock screen, <code>sudo</code> and the desktop's administrator window take your PIN or a finger. The first two take your face as well.</p>
         </article>
         <article>
-          <h3>The PIN is the root</h3>
-          <p>Keys hang off a per-user TPM root key that your PIN authorises. Biometrics are a shortcut that satisfies a TPM policy, never a replacement for it.</p>
+          <img src="assets/demo/passkey-make.webp" width="1210" height="810" loading="lazy" alt="Linux Hello's window in front of a website: touch the fingerprint sensor, or type your PIN.">
+          <h3>Websites without passwords</h3>
+          <p>Passkeys work in Firefox and Chrome, with nothing added to the browser. Linux Hello names the website and asks you before each use.</p>
         </article>
         <article>
-          <h3>Your choice of custody</h3>
-          <p>A routing policy decides for each site or service whether its key is device-bound in the TPM or portable in KeePassXC.</p>
-        </article>
-        <article>
-          <h3>Keys sign, never leave</h3>
-          <p>Private keys stay inside the TPM or KeePassXC. Linux Hello asks them to sign; it never holds the key itself.</p>
-        </article>
-        <article>
-          <h3>Fails closed</h3>
-          <p>A broken policy denies everything except the PIN. The Agent refuses to start without its enforcing AppArmor profile.</p>
-        </article>
-        <article>
-          <h3>KDE Plasma first</h3>
-          <p>One prompt that shows which method is active, the same on the login screen, the lock screen and in the session.</p>
+          <img src="assets/demo/overview.webp" width="980" height="730" loading="lazy" alt="The overview of Linux Hello in System Settings, with the state of the PIN, the fingers, the face and the passkeys.">
+          <h3>You see what is going on</h3>
+          <p>Six pages in KDE's System Settings say what is set up and what needs you, for example when somebody typed wrong PINs.</p>
         </article>
       </div>
     </section>
 
     <section class="alt" aria-labelledby="how">
       <div class="wrap">
-        <h2 id="how">How it works</h2>
-        <p class="intro">Five layers sit between you and a site that asks for a passkey. Browsers see an ordinary USB security key, which is why they need no changes.</p>
-        <ol class="layers">
-          <li><span class="tag">Unlock</span><span class="body">PAM, with <a href="https://fprint.freedesktop.org/">fprintd</a>, <a href="https://github.com/boltgolt/howdy">Howdy</a> and the PIN tried in parallel</span></li>
-          <li><span class="tag">Broker</span><span class="body">The Agent: holds the unlock state, checks the policy and asks a provider to sign</span></li>
-          <li><span class="tag">Interfaces</span><span class="body">CTAP2 over a virtual <code>uhid</code> security key for WebAuthn; the Secret Service for tokens</span></li>
-          <li><span class="tag">Routing</span><span class="body">Per relying party: device-bound or portable</span></li>
-          <li><span class="tag">Providers</span><span class="body">TPM 2.0, <a href="https://keepassxc.org/">KeePassXC</a>, and a hardware security key as fallback</span></li>
-        </ol>
-        <h3 class="next">Websites see Linux Hello as a security key</h3>
-        <p class="intro">A website that offers passkeys can ask for a <em>security key</em>, a separate device such as a USB key, or for a <em>built-in authenticator</em>, such as Windows Hello or Touch ID. Linux Hello appears as a security key, even though it lives inside your computer. This is a decision, not a fault: it lets passkeys work in the browsers people install today, with nothing added to them (<a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0005-provider-path.md">ADR-0005</a>, amendment of 8 December 2026).</p>
-        <p class="intro">A website that accepts either kind, as every test website tried so far does, works with Linux Hello. A website that asks only for a built-in authenticator will not offer it; use your password or another sign-in method there. How many real websites do that is not known yet.</p>
-        <p class="more">The full design is on the <a href="https://linuxhello.github.io/linux-hello-architecture/">architecture website</a>: the Arc42 sections, every C4 view, and the decision records with their status and date. Its source is in <a href="https://github.com/LinuxHello/linux-hello-architecture">linux-hello-architecture</a>.</p>
+        <h2 id="how">How it protects your sign-in</h2>
+        <div class="cards">
+          <article>
+            <h3>The PIN comes first</h3>
+            <p>After each start you type your PIN once. Only then do a finger or your face count. The PIN works on this computer only, and wrong tries lock it.</p>
+          </article>
+          <article>
+            <h3>Keys stay in the chip</h3>
+            <p>Passkeys are made inside the computer's security chip, the TPM, and never leave it. If you want to take some with you, a rule can keep them in a KeePassXC file instead.</p>
+          </article>
+          <article>
+            <h3>Your password still works</h3>
+            <p>It is the way in when something is wrong. If Linux Hello stops, or if you remove it, signing in works as it did before.</p>
+          </article>
+        </div>
+        <p class="more">To websites Linux Hello looks like a security key, a small device you plug in. That is why browsers need no changes, and also why a website that takes only a built-in method will not offer it. <a href="questions.html#passkeys">More about passkeys and browsers</a></p>
       </div>
     </section>
 
     <section class="wrap" aria-labelledby="status">
       <h2 id="status">Where it stands</h2>
+      <p class="intro">As of 30 December 2026. <em>Tried</em> means that a person used it on a real laptop, with a real security chip, fingerprint reader and infrared camera. So far that is one laptop.</p>
       <div class="split">
         <div>
-          <h3>Built and tested</h3>
+          <h3>Tried on a real laptop</h3>
           <ul class="ticks">
-            <li>The Agent, the service at the centre: its state API on the system bus, the routing policy engine and the per-user policy layer, the fingerprint method through fprintd and the face method through Howdy, audit records, and the reset after a forgotten PIN</li>
-            <li>The face check in a service of its own: Howdy runs under its own account and AppArmor profile, with the camera and nothing of the Agent's</li>
-            <li>The PIN, stretched and checked by the TPM, with a lockout per user</li>
-            <li>The TPM provider, the one program that talks to the TPM, tested on a software TPM</li>
-            <li>The unlock window in the TPM (<a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0029-biometric-unlock-tpm-policy.md">ADR-0029</a>): the TPM itself records that the PIN was entered since the machine started and the session has not locked since. A PIN opens it; locking, logging out and suspending close it</li>
-            <li>The PAM module, which asks the Agent in <code>sudo</code>, at the login screen, at the lock screen and when a session is unlocked, and leaves your account password in charge when Linux Hello is not there</li>
-            <li>The command-line tool, which sets and changes the PIN and shows the state</li>
-            <li>The Plasma parts: the Agent Link, the Auth Prompt and Linux Hello's own login screen, tested in a desktop test VM</li>
-            <li>Linux Hello's page in Plasma's System Settings: whether it runs, the PIN, fingers and face, where each method works, and "I forgot my PIN"</li>
-            <li>Passkeys in Firefox and Chromium through the virtual security key, kept in the TPM or, as portable passkeys, in a KeePassXC file; tested in virtual machines on Ubuntu 24.04 and 26.04, with a software TPM and a small website made for the test</li>
-            <li>A setup wizard that opens at your first login and leads you through the PIN, a finger and your face; the PIN is tested in virtual machines, a finger and the face with a stand-in</li>
-            <li>A fingerprint that approves a passkey instead of the PIN while the unlock window is open</li>
-            <li>The confinement of each service: D-Bus policy, systemd units and AppArmor profiles, tested in virtual machines</li>
+            <li>Signing in at the login screen, the lock screen and <code>sudo</code> with a PIN, a finger or the password</li>
+            <li>The face at the login screen and the lock screen</li>
+            <li>Passkeys in Firefox and Chrome, on a public test website</li>
+            <li>The setup, the settings, and removing it again</li>
           </ul>
         </div>
         <div>
-          <h3>Try it</h3>
-          <ul class="ticks">
-            <li>Build Debian packages for Ubuntu 24.04 or 26.04 on your own machine and install them with <code>apt</code> (<a href="https://github.com/LinuxHello/linux-hello/blob/main/docs/packages.md">how to</a>)</li>
-            <li>Or let one script install the prototype from source, and another remove it (<a href="https://github.com/LinuxHello/linux-hello/blob/main/docs/prototype.md">how to try it and remove it</a>)</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Not tried, or not built yet</h3>
+          <h3>Works, with rough edges</h3>
           <ul class="dashes">
-            <li>A hardware TPM: every test so far used a software one</li>
-            <li>Passkeys on real websites with today's build</li>
-            <li>Linux Hello's own prompt on the Plasma lock screen, which needs a change in KDE; until then the lock screen shows its question as text</li>
-            <li>Releases: nothing is published or signed yet</li>
+            <li>A finger or the face at the login screen can be slow to answer</li>
+            <li>The face after the computer slept does not always work</li>
+            <li>Ubuntu 24.04 was only tried in virtual machines. It has no pages in System Settings, and the administrator window takes only the password there</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not there yet</h3>
+          <ul class="dashes">
+            <li>Packages to download: you build them yourself</li>
             <li>An independent security audit</li>
+            <li>Other desktops than KDE Plasma</li>
+            <li>Everyday websites: only test websites were tried</li>
           </ul>
         </div>
       </div>
-      <p class="more">The <a href="https://github.com/LinuxHello/linux-hello#readme">README of linux-hello</a> is the current account of what is built. An AI-assisted review of the code in November 2026 is not an audit; <a href="security-review.html#fixes">which of its findings are fixed</a> is listed on its page.</p>
     </section>
 
-    <section class="alt" aria-labelledby="trust">
-      <div class="wrap">
-        <h2 id="trust">Built in the open, checked by machines</h2>
-        <div class="cards">
-          <article>
-            <h3>Attested quality gate</h3>
-            <p>A commit passes only when formatting, Clippy, tests, cargo-deny, cargo-audit, the <code>unsafe</code> policy, fuzzing and docs all pass. CI then signs a Sigstore attestation for it.</p>
-          </article>
-          <article>
-            <h3>Verifiable releases</h3>
-            <p>Releases are built only from commits whose attestation verifies, with signed build provenance and a CycloneDX SBOM. Check a file with <code>gh attestation verify</code>.</p>
-          </article>
-          <article>
-            <h3>Decisions on record</h3>
-            <p>Every one-way decision, from the licence to the D-Bus names, needs an architecture decision record. Every security property has a test whose name states it.</p>
-          </article>
+    <section class="alt" aria-labelledby="try">
+      <div class="wrap sides">
+        <div>
+          <h2 id="try">Try it</h2>
+          <p>You need Ubuntu or Kubuntu 26.04 or 24.04 with KDE Plasma, and a computer with a TPM 2.0, the security chip that Windows 11 asks for too. A fingerprint reader and an infrared camera are welcome, not required.</p>
+          <p>There is nothing to download yet. The guide shows how to build the packages, install them with <code>apt</code>, and take them off again.</p>
+          <p class="actions">
+            <a class="button primary" href="https://github.com/LinuxHello/linux-hello/blob/main/docs/packages.md">Build and install it</a>
+            <a class="button" href="questions.html">Read the questions first</a>
+          </p>
         </div>
-        <p class="more">How these work: <a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0006-attested-quality-gates-and-releases.md">ADR-0006</a> and <a href="https://github.com/LinuxHello/linux-hello/blob/main/SECURITY.md">SECURITY.md</a>. What a review of the code found in November 2026, good and bad, and how far the fixes have come: <a href="security-review.html">the security review</a>.</p>
+        <div>
+          <h2 id="open">Open about its faults</h2>
+          <p>What we find is published, also when it is not flattering.</p>
+          <ul>
+            <li><a href="security-review.html">The security review</a> lists every finding, and which are fixed. An AI model made it, so it is no audit.</li>
+            <li><a href="design-review.html">The design review</a> says what was confusing on the screens in December.</li>
+            <li id="security">Found a hole yourself? <a href="https://github.com/LinuxHello/linux-hello/security">Report it privately</a>, never in a public issue.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="repositories">
-      <h2 id="repositories">Repositories</h2>
-      <div class="repos">
+    <section class="wrap" aria-labelledby="developers">
+      <h2 id="developers">For developers</h2>
+      <p class="intro">The code is Rust, the screens are QML. Coding agents write much of it in <a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0004-agent-roles.md">fixed roles</a>, and a person decides. The same tests and checks apply whoever wrote a line.</p>
+      <div class="repos" id="repositories">
         <a class="repo" href="https://github.com/LinuxHello/linux-hello">
           <span class="name">linux-hello</span>
-          <span class="desc">The code: a Rust workspace with one crate per container, the security profiles and the policy semantics.</span>
+          <span class="desc">The code, its security properties and every issue of the project</span>
         </a>
-        <a class="repo" href="https://github.com/LinuxHello/linux-hello-architecture">
-          <span class="name">linux-hello-architecture</span>
-          <span class="desc">Arc42 sections, the C4 model, decision records and spikes. linux-hello pins it as a submodule, and it is published as the architecture website.</span>
+        <a class="repo" href="https://linuxhello.github.io/linux-hello-architecture/">
+          <span class="name">Architecture</span>
+          <span class="desc">How the parts fit together, and the decisions with their reasons</span>
         </a>
-        <a class="repo" href="https://github.com/LinuxHello/linux-hello-branding">
-          <span class="name">linux-hello-branding</span>
-          <span class="desc">The brand guide, the logo and its variants, and the design tokens this page uses.</span>
+        <a class="repo" href="https://linuxhello.github.io/linux-hello/">
+          <span class="name">Code documentation</span>
+          <span class="desc">Every module, made from the code itself</span>
         </a>
-      </div>
-    </section>
-
-    <section class="alt" aria-labelledby="contribute">
-      <div class="wrap split two">
-        <div>
-          <h2 id="contribute">Contribute</h2>
-          <p>Start with the <a href="https://github.com/LinuxHello/linux-hello/blob/main/docs/project/backlog.md">backlog</a> and <a href="https://github.com/LinuxHello/linux-hello/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>. Every commit is signed off under the <a href="https://developercertificate.org/">Developer Certificate of Origin</a>.</p>
-          <p>Much of the code is written with coding agents in fixed roles (<a href="https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0004-agent-roles.md">ADR-0004</a>), and a human decides and merges. The same rules and checks apply whoever wrote a line.</p>
-        </div>
-        <div>
-          <h2 id="security">Report a vulnerability</h2>
-          <p>Use the <a href="https://github.com/LinuxHello/linux-hello/security">Security tab</a> of linux-hello to report privately. Never open a public issue for a vulnerability. The security model and response times are in <a href="https://github.com/LinuxHello/linux-hello/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-        </div>
+        <a class="repo" id="contribute" href="https://github.com/LinuxHello/linux-hello/blob/main/CONTRIBUTING.md">
+          <span class="name">Contribute</span>
+          <span class="desc">What to know first, and where to find something to do</span>
+        </a>
       </div>
     </section>
   </main>
