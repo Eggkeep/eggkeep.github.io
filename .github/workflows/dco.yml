@@ -1,6 +1,6 @@
 name: DCO
 
-# Every commit of a pull request carries Signed-off-by (CONTRIBUTING.md in linux-hello).
+# Every commit of a pull request carries Signed-off-by (CONTRIBUTING.md in eggkeep).
 # The job id equals the required check name in the ruleset for main.
 on:
   pull_request:

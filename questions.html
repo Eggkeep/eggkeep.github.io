@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Linux Hello: questions and answers</title>
-  <meta name="description" content="Why does my browser talk about a USB key? Why do two windows open in Chrome? What if I forget my PIN? Short answers about Linux Hello, and the reasons behind it.">
+  <title>Eggkeep: questions and answers</title>
+  <meta name="description" content="Why does my browser talk about a USB key? Why do two windows open in Chrome? What if I forget my PIN? Short answers about Eggkeep, and the reasons behind it.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#248de0">
 
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Linux Hello: questions and answers">
-  <meta property="og:description" content="Short answers about Linux Hello, and the reasons behind it.">
+  <meta property="og:title" content="Eggkeep: questions and answers">
+  <meta property="og:description" content="Short answers about Eggkeep, and the reasons behind it.">
   <meta property="og:url" content="https://eggkeep.github.io/questions.html">
-  <meta property="og:image" content="https://eggkeep.github.io/assets/linuxhello-social-preview-1280x640.png">
+  <meta property="og:image" content="https://eggkeep.github.io/assets/eggkeep-social-preview-1280x640.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="assets/linuxhello-tile.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/linuxhello-tile-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/linuxhello-tile-180.png">
+  <link rel="icon" href="assets/eggkeep-tile.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/eggkeep-tile-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/eggkeep-tile-180.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="security-review.css">
   <link rel="stylesheet" href="questions.css">
@@ -27,7 +27,7 @@
 
   <header class="band">
     <div class="wrap bar">
-      <a class="brand" href="./"><img src="assets/linuxhello-horizontal-white.svg" alt="Linux Hello" width="180" height="46"></a>
+      <a class="brand" href="./"><img src="assets/eggkeep-horizontal-white.svg" alt="Eggkeep" width="148" height="46"></a>
       <nav aria-label="Main">
         <a href="./">Home</a>
         <a href="#passkeys">Passkeys and browsers</a>
@@ -47,7 +47,7 @@
   <main id="main">
     <div class="wrap">
       <aside class="notice" role="note">
-        <strong>Linux Hello is still being built.</strong> Do not rely on it for anything important yet. Answers as of 28 December 2026.
+        <strong>Eggkeep is still being built.</strong> Do not rely on it for anything important yet. Answers as of 28 December 2026.
       </aside>
     </div>
 
@@ -56,26 +56,26 @@
         <h2 id="passkeys">Passkeys and browsers</h2>
         <details id="usb-key">
           <summary>Why does it say USB key? I have not plugged anything in.</summary>
-          <p>Nothing to plug in. Answer in Linux Hello's window, with your finger or your PIN.</p>
+          <p>Nothing to plug in. Answer in Eggkeep's window, with your finger or your PIN.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Your browser thinks that a small USB security key is connected. That key is Linux Hello. Linux has no built-in way yet for a program to offer passkeys to a browser, but every browser knows USB keys. So Linux Hello works in the browsers you already have, without changing them. If Linux gets a common way, we can move to it.</p>
+            <p>Your browser thinks that a small USB security key is connected. That key is Eggkeep. Linux has no built-in way yet for a program to offer passkeys to a browser, but every browser knows USB keys. So Eggkeep works in the browsers you already have, without changing them. If Linux gets a common way, we can move to it.</p>
           </details>
         </details>
         <details id="chrome-two-windows">
           <summary>Why do I get two windows in Chrome?</summary>
-          <p>Answer in Linux Hello's window, and leave Chrome's alone. <strong>Do not press Cancel in Chrome's:</strong> that stops both.</p>
+          <p>Answer in Eggkeep's window, and leave Chrome's alone. <strong>Do not press Cancel in Chrome's:</strong> that stops both.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Chrome wants to keep the passkey with Google, and Linux Hello wants to keep it on your computer. To let only Linux Hello save new ones, run <code>sudo linuxhello-chrome enable</code> and restart Chrome. What Chrome has already saved stays.</p>
+            <p>Chrome wants to keep the passkey with Google, and Eggkeep wants to keep it on your computer. To let only Eggkeep save new ones, run <code>sudo eggkeep-chrome enable</code> and restart Chrome. What Chrome has already saved stays.</p>
           </details>
         </details>
         <details id="chrome-managed">
           <summary>Why does Chrome say "managed by your organisation"?</summary>
-          <p>Nobody is watching you. Linux Hello has changed one setting in Chrome, because you or the installer said yes to it.</p>
+          <p>Nobody is watching you. Eggkeep has changed one setting in Chrome, because you or the installer said yes to it.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Chrome says this about every setting that comes from the computer. <code>sudo linuxhello-chrome disable</code> takes it back.</p>
+            <p>Chrome says this about every setting that comes from the computer. <code>sudo eggkeep-chrome disable</code> takes it back.</p>
           </details>
         </details>
         <details id="what-is-a-passkey">
@@ -87,11 +87,11 @@
           </details>
         </details>
         <details id="not-offered">
-          <summary>Why does this website not let me use Linux Hello?</summary>
+          <summary>Why does this website not let me use Eggkeep?</summary>
           <p>Look for "security key" or "another device" on the website. If it has neither, use its other ways to sign in.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Some websites only take a passkey that is built in to the computer. Linux Hello looks like a separate key to them.</p>
+            <p>Some websites only take a passkey that is built in to the computer. Eggkeep looks like a separate key to them.</p>
           </details>
         </details>
         <details id="no-face">
@@ -121,7 +121,7 @@
           <p>Too many wrong PINs were typed on this computer. Use your finger, your face or your account password, leave the computer on, and try the PIN again later. It can take two hours. <strong>Do not clear the security chip:</strong> that deletes your passkeys.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>The security chip counts wrong PINs for the whole computer, and only time brings the count down. At its limit it refuses every PIN until it has forgotten one of them, so Linux Hello stops earlier. Shut down normally until then: a long press of the power button can count as a wrong PIN. Clearing the chip can also lock you out of an encrypted disk, if the encryption uses the chip and you have no recovery key.</p>
+            <p>The security chip counts wrong PINs for the whole computer, and only time brings the count down. At its limit it refuses every PIN until it has forgotten one of them, so Eggkeep stops earlier. Shut down normally until then: a long press of the power button can count as a wrong PIN. Clearing the chip can also lock you out of an encrypted disk, if the encryption uses the chip and you have no recovery key.</p>
           </details>
         </details>
         <details id="pin-locked">
@@ -169,7 +169,7 @@
           <p>Somebody may have tried at your computer. They did not get in with those PINs. Change your PIN if they may have watched you type it.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p><span class="st partly">Planned</span> Linux Hello will warn you on the desktop, and stop the guessing when half of the tries are used up. Your account password will then end the pause at once, so nobody can keep you out as a prank.</p>
+            <p><span class="st partly">Planned</span> Eggkeep will warn you on the desktop, and stop the guessing when half of the tries are used up. Your account password will then end the pause at once, so nobody can keep you out as a prank.</p>
           </details>
         </details>
         <details id="windows">
@@ -177,7 +177,7 @@
           <p>Windows looks after the security chip for everything. On Linux nobody has that job yet, so some waits are longer.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Windows makes the chip forget a wrong PIN <a href="https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#anti-hammering">every 10 minutes</a>. On Linux, disk encryption, the installer of your system and Linux Hello each use the chip on their own, and the wait is whatever somebody has set before: two hours on a computer we tested. Changing that needs the chip's own password, which can also erase the chip, so we do not want to keep it on your disk. This can get better when Linux gets one common way to manage the chip.</p>
+            <p>Windows makes the chip forget a wrong PIN <a href="https://learn.microsoft.com/windows/security/hardware-security/tpm/tpm-fundamentals#anti-hammering">every 10 minutes</a>. On Linux, disk encryption, the installer of your system and Eggkeep each use the chip on their own, and the wait is whatever somebody has set before: two hours on a computer we tested. Changing that needs the chip's own password, which can also erase the chip, so we do not want to keep it on your disk. This can get better when Linux gets one common way to manage the chip.</p>
           </details>
         </details>
       </div>
@@ -191,7 +191,7 @@
           <p>Yes, always. At the lock screen and for <code>sudo</code>, type the word <code>password</code> first and press Enter. Clear the field, then type your password.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Your PIN goes into the same field, so Linux Hello has to know which of the two you mean. Kubuntu's login screen takes the password right away.</p>
+            <p>Your PIN goes into the same field, so Eggkeep has to know which of the two you mean. Kubuntu's login screen takes the password right away.</p>
           </details>
         </details>
         <details id="says-password">
@@ -229,7 +229,7 @@
           <p>Nobody. They stay on your computer.</p>
           <details class="why">
             <summary>Why?</summary>
-            <p>Linux's own programs for fingerprints and faces keep them: fprintd, on the disk or inside the reader, and Howdy, on the disk. Linux Hello only hears yes or no, and it has no account and no server.</p>
+            <p>Linux's own programs for fingerprints and faces keep them: fprintd, on the disk or inside the reader, and Howdy, on the disk. Eggkeep only hears yes or no, and it has no account and no server.</p>
           </details>
         </details>
         <details id="stolen">
@@ -242,7 +242,7 @@
         </details>
         <details id="chip">
           <summary>It says that I have no security chip. What is that?</summary>
-          <p>A small chip, called TPM, that keeps your keys. Linux Hello needs one. It may only be switched off: look for "TPM" or "Security device" in your computer's firmware settings.</p>
+          <p>A small chip, called TPM, that keeps your keys. Eggkeep needs one. It may only be switched off: look for "TPM" or "Security device" in your computer's firmware settings.</p>
           <details class="why">
             <summary>Why?</summary>
             <p>Without the chip your keys would lie in a file, and a file can be copied.</p>
@@ -250,7 +250,7 @@
         </details>
         <details id="remove">
           <summary>I do not want this any more. How do I get rid of it?</summary>
-          <p>Run <code>sudo apt remove linuxhello</code>. Your password works as before.</p>
+          <p>Run <code>sudo apt remove eggkeep</code>. Your password works as before.</p>
           <details class="why">
             <summary>Why?</summary>
             <p>Your passkeys stay on the disk in case you come back. Check first that you can sign in to your websites without them.</p>
@@ -260,14 +260,17 @@
     </section>
 
     <div class="wrap">
-      <p class="fine ask">Your question is not here? <a href="https://github.com/Eggkeep/linux-hello/issues">Ask it on GitHub.</a></p>
+      <p class="fine ask">Your question is not here? <a href="https://github.com/Eggkeep/eggkeep/issues">Ask it on GitHub.</a></p>
     </div>
   </main>
 
   <footer>
     <div class="wrap foot">
-      <img src="assets/linuxhello-tile.svg" alt="" width="40" height="40">
-      <p>Written on 28 December 2026. Linux Hello is free software under the <a href="https://github.com/Eggkeep/linux-hello-architecture/blob/main/adr/0002-licence-lgpl-3-or-later.md">LGPL-3.0-or-later</a>. <a href="https://github.com/Eggkeep/eggkeep.github.io">Source of this page</a>.</p>
+      <img src="assets/eggkeep-tile.svg" alt="" width="40" height="40">
+      <div>
+      <p>Written on 28 December 2026. Eggkeep is free software under the <a href="https://github.com/Eggkeep/eggkeep-architecture/blob/main/adr/0002-licence-lgpl-3-or-later.md">LGPL-3.0-or-later</a>. <a href="https://github.com/Eggkeep/eggkeep.github.io">Source of this page</a>.</p>
+      <p>Eggkeep is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Microsoft Corporation. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
+      </div>
     </div>
   </footer>
   <script>

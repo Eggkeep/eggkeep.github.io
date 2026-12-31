@@ -4,13 +4,13 @@
 .hero.sides .lede { margin-bottom: 1.6rem; }
 .shot { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 14px 44px rgba(12, 28, 52, .4); }
 .gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.75rem; margin-top: 1.5rem; }
-.gets img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; height: auto; border-radius: var(--radius); border: 1px solid var(--lh-line); margin-bottom: 1rem; }
-.gets p { color: var(--lh-text-secondary); }
+.gets img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; height: auto; border-radius: var(--radius); border: 1px solid var(--ek-line); margin-bottom: 1rem; }
+.gets p { color: var(--ek-text-secondary); }
 .repos { margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 /* The band's buttons are made for a blue ground. */
-.alt .button { border-color: var(--lh-link); color: var(--lh-link); }
-.alt .button:hover { background: var(--lh-card); }
-.alt .button.primary { background: #1c6fb3; border-color: #1c6fb3; color: var(--lh-white); }
+.alt .button { border-color: var(--ek-link); color: var(--ek-link); }
+.alt .button:hover { background: var(--ek-card); }
+.alt .button.primary { background: #1c6fb3; border-color: #1c6fb3; color: var(--ek-white); }
 @media (max-width: 52rem) { .sides { grid-template-columns: 1fr; gap: 2rem; } }
 /* Links that open a new window say so: with a sign, and in words for a screen reader. */
 .new { font-size: .85em; }

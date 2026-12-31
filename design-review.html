@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Linux Hello: design review, December 2026</title>
 <meta name="description" content="A review of the pages, windows and lock screen of Linux Hello: what misleads, what is untidy, what to keep, and a drawn proposal for each screen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="assets/linuxhello-tile.svg" type="image/svg+xml">
+<link rel="icon" href="assets/eggkeep-tile.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f2e45);--ink:light-dark(#1f2e45,#fff);--soft:light-dark(#e5e9ed,#263a53);--link:light-dark(#155c95,#85c0ee);--sub:light-dark(#44556c,#cfd8e2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -37,6 +37,7 @@ ol{padding-left:1.3em}ol li{margin-bottom:.8em}
 <header>
 <p><a href="./" style="color:#fff">Linux Hello</a></p>
 <h1>Good parts, but the pages do not say what to do next</h1>
+<p class="lead w">The project was called Linux Hello until 30 December 2026. This page keeps the names it was written with: “linuxhello-agent”, for example, is “eggkeep-agent” today.</p>
 <p class="lead w">The words are plain, the pictures are clear and the PIN window is strong. The settings pages are the weak part: they report a status, then leave you to find the action. Four things are wrong rather than merely untidy, and those come first.</p>
 <div class="pair"><figure><figcaption>Overview today: green “working” above an expired PIN and 8 wrong tries</figcaption><img src="assets/design-review/overview-warn.jpg" alt="The Overview page with a green box that says Linux Hello is working, above two orange warnings and a red PIN row"></figure>
 <figure><figcaption>Proposed: the worst thing speaks first, and every row leads somewhere</figcaption><div class="m" id="m-overview"></div></figure></div>
@@ -62,7 +63,7 @@ ol{padding-left:1.3em}ol li{margin-bottom:.8em}
 <section id="keep" class="alt"><h2>Keep these</h2><ul class="w"><li>The PIN window. The website is the first thing you read, two large cards show the two ways to answer, and there is one way out.</li><li>The penguin and the friendly tone on the first wizard page, and the list of steps beside it.</li><li>The three line drawings for PIN, finger and face. People recognise them before they read.</li><li>Following the desktop’s own colours in light and dark.</li><li>The honest text before something is deleted, with the websites you would lose.</li></ul></section>
 <section id="order"><h2>Order of work</h2><ol class="w"><li><b>Fix the four faults above.</b> They mislead people today, and none needs the new layout.</li><li><b>Build the shared page pattern, then Overview and Passkeys.</b> Overview is where people start, and Passkeys has the most to remove.</li><li><b>Move PIN, Fingerprint, Face and the rules to the pattern.</b></li><li><b>Shorten the wizard’s last page and the lock screen text.</b></li></ol>
 <p class="w"><b>What needs more than new pages:</b> asking for the current PIN in Linux Hello’s own window needs a change in the Agent. The word “Password” in the lock screen field belongs to KDE, so changing it needs KDE or a lock screen theme of our own.</p>
-<p class="w"><b>How this was made:</b> by an AI model at the maintainer's request, from the development packages of 29 December 2026. The wizard, lock screen and administrator window were photographed in the Ubuntu 26.04 test computer. The settings pages and the PIN window were drawn from the same code with sample data. Nobody has tested the proposals with users yet, and the pages were not looked at on a laptop with a fingerprint reader. The work is in <a href="https://github.com/Eggkeep/linux-hello/issues/910">issue 910</a> (the four faults) and <a href="https://github.com/Eggkeep/linux-hello/issues/911">issue 911</a> (the new layout).</p></section>
+<p class="w"><b>How this was made:</b> by an AI model at the maintainer's request, from the development packages of 29 December 2026. The wizard, lock screen and administrator window were photographed in the Ubuntu 26.04 test computer. The settings pages and the PIN window were drawn from the same code with sample data. Nobody has tested the proposals with users yet, and the pages were not looked at on a laptop with a fingerprint reader. The work is in <a href="https://github.com/Eggkeep/eggkeep/issues/910">issue 910</a> (the four faults) and <a href="https://github.com/Eggkeep/eggkeep/issues/911">issue 911</a> (the new layout).</p></section>
 <script>{
 const col={ok:'#3fc97b',warn:'#ff9a3d',bad:'#ff7a88',off:'#a9b1b8',blue:'#3daee9'};
 const ic=(k,c,s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none" stroke="${col[c]}" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">${{

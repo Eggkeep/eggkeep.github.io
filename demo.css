@@ -1,18 +1,18 @@
 /* The demo: one day in scenes, the words beside the picture, and above it on a narrow screen. */
 .story { list-style: none; margin: 0; padding: 0; }
 .scene { padding: 3rem 0; }
-.scene:nth-child(even) { background: var(--lh-bg-alt); }
+.scene:nth-child(even) { background: var(--ek-bg-alt); }
 .scene .wrap { display: grid; grid-template-columns: minmax(16rem, 2fr) 3fr; gap: 2.5rem; align-items: center; }
 .scene h2 { margin: 0 0 .8rem; }
 .scene p { margin: 0 0 .8rem; }
-.when { color: var(--lh-link); font-weight: 600; }
+.when { color: var(--ek-link); font-weight: 600; }
 .pictures { display: grid; gap: 1.5rem; }
 figure { margin: 0; }
-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--lh-line); }
-figcaption { margin-top: .5rem; font-size: .92rem; color: var(--lh-text-secondary); }
+figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--ek-line); }
+figcaption { margin-top: .5rem; font-size: .92rem; color: var(--ek-text-secondary); }
 @media (max-width: 52rem) { .scene { padding: 2rem 0; } .scene .wrap { grid-template-columns: 1fr; gap: 1.2rem; } }
 /* The band's buttons are made for a blue ground. */
-.alt .button { border-color: var(--lh-link); color: var(--lh-link); }
-.alt .button:hover { background: var(--lh-card); }
-.alt .button.primary { background: #1c6fb3; border-color: #1c6fb3; color: var(--lh-white); }
+.alt .button { border-color: var(--ek-link); color: var(--ek-link); }
+.alt .button:hover { background: var(--ek-card); }
+.alt .button.primary { background: #1c6fb3; border-color: #1c6fb3; color: var(--ek-white); }
 .alt .actions { margin-top: 1.5rem; }
